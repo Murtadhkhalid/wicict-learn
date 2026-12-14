@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="wiciCT Learn">
+<meta name="theme-color" content="#0e1013">
+<title>wiciCT Learn</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app"><div class="loading">Loading…<br><small>If this text never changes, this viewer is not running JavaScript. Open the file in an app that runs web pages.</small></div></div>
+<script>window.onerror=function(m,s,l){var a=document.getElementById("app");a.innerHTML="<div class=\"loading err\">Error: "+m+" (line "+l+")</div>";};window.onunhandledrejection=function(e){window.onerror(String(e.reason),"",0)};</script>
+<script src="js/structures.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/viewer.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
