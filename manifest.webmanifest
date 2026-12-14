@@ -1,7 +1,7 @@
 {
   "name": "wiciCT Learn",
   "short_name": "wiciCT Learn",
-  "description": "Learn to read CT: windows, planes and normal anatomy. Education only.",
+  "description": "Learn CT anatomy and radiotherapy basics. Created and developed by Murtadha Khalid. Education only.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

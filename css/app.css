@@ -78,8 +78,17 @@ input[type=search] { width: 100%; background: #121417; border: 1px solid var(--l
 
 .side > .card { flex: none; } .side > .card.grow { flex: 1 0 260px; }
 
-.tiles .tile:nth-child(5) { grid-column: span 2; min-height: 120px; }
 .oargrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin: 14px 0; }
 .oarbtn { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: start; min-height: 64px; }
 .sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; }
 .bigscore.ok { color: var(--ok); } .bigscore.bad { color: var(--danger); }
+
+.credit { color: var(--muted); margin: -12px 0 22px; font-size: 15px; } .credit b { color: var(--accent2); font-weight: 600; }
+.rt h2 { font-weight: 500; margin: 6px 0 12px; } .rt .card { margin-bottom: 14px; }
+.lessonbody p { margin: 0 0 12px !important; font-size: 16px; line-height: 1.6; } .lessonbody b { color: var(--text); }
+.lnum { width: 30px; height: 30px; border-radius: 15px; background: var(--raise); display: inline-flex; align-items: center; justify-content: center; flex: none; font-weight: 600; }
+.lnum.done { background: rgba(76,191,134,.25); color: var(--ok); }
+.figbox { background: var(--chrome); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 14px; text-align: center; }
+.rtfig { width: 100%; max-width: 420px; height: auto; } .rtfig.wide { max-width: 760px; }
+.src li { margin: 6px 0; } .src a { color: var(--accent); }
+.rt .srow { width: 100%; }

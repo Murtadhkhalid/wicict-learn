@@ -1,5 +1,7 @@
-# wiciCT Learn (v0.2.0)
-iPad web app that teaches residents how to read CT: HU and windowing, planes and orientation, a labelled normal-anatomy atlas, and a quiz.
+# wiciCT Learn (v0.4.0)
+Created and developed by Murtadha Khalid.
+
+iPad web app that teaches residents how to read CT: HU and windowing, planes and orientation, a labelled normal-anatomy atlas, a quiz, contouring practice and radiotherapy basics lessons.
 Education only, not for diagnosis.
 
 ## Folders
