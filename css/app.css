@@ -92,3 +92,5 @@ input[type=search] { width: 100%; background: #121417; border: 1px solid var(--l
 .rtfig { width: 100%; max-width: 420px; height: auto; } .rtfig.wide { max-width: 760px; }
 .src li { margin: 6px 0; } .src a { color: var(--accent); }
 .rt .srow { width: 100%; }
+.figbox.anim { padding: 6px; background: #121418; }
+.animc { display: block; width: 100%; }

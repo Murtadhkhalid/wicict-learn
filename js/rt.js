@@ -158,10 +158,12 @@ function rtbasics() {
 function rtLesson(lv, i) {
   const ls = lv.lessons[i];
   const quizBox = h('div', {});
+  const animBox = ls.anim ? h('div', { class: 'figbox anim' }) : '';
   shell(t('m_rtbasics'), h('div', { class: 'home rt' },
     h('div', { class: 'muted small' }, `${lv.title} · Lesson ${i + 1} of ${lv.lessons.length}`),
     h('h2', {}, ls.title),
     ls.fig ? h('div', { class: 'figbox', html: ls.fig }) : '',
+    animBox,
     h('section', { class: 'card lessonbody' }, ls.body.map((b) => h('p', { html: b }))),
     ls.key === 'volumes' ? h('button', { class: 'btn', onclick: () => go('contour') }, 'Open contouring practice') : '',
     h('section', { class: 'card' }, h('h3', {}, 'Check yourself'), quizBox),
@@ -170,6 +172,7 @@ function rtLesson(lv, i) {
       h('button', { class: 'btn', onclick: () => go('rtbasics') }, 'All lessons'),
       i + 1 < lv.lessons.length ? h('button', { class: 'btn primary', onclick: () => rtLesson(lv, i + 1) }, 'Next lesson →') : '')));
   document.querySelector('main.main').scrollTop = 0;
+  if (animBox && typeof ANIM !== 'undefined' && ANIM[ls.anim]) ANIM[ls.anim](animBox);
   let answered = 0, score = 0;
   ls.quiz.forEach(([q, opts, ans]) => {
     const order = shuffle(opts.map((o, k) => k));
