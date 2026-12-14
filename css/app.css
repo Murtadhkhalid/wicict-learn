@@ -77,3 +77,9 @@ input[type=search] { width: 100%; background: #121417; border: 1px solid var(--l
 }
 
 .side > .card { flex: none; } .side > .card.grow { flex: 1 0 260px; }
+
+.tiles .tile:nth-child(5) { grid-column: span 2; min-height: 120px; }
+.oargrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin: 14px 0; }
+.oarbtn { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: start; min-height: 64px; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; }
+.bigscore.ok { color: var(--ok); } .bigscore.bad { color: var(--danger); }

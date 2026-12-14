@@ -7,6 +7,7 @@ const I18N = {
     m_basics: 'CT basics', m_basics_d: 'Hounsfield units and windowing',
     m_planes: 'Planes & orientation', m_planes_d: 'Axial, coronal, sagittal and the radiological convention',
     m_atlas: 'Anatomy atlas', m_atlas_d: 'Tap any structure to learn its name',
+    m_contour: 'Contouring practice', m_contour_d: 'Radiotherapy: outline organs at risk and get a Dice score',
     m_quiz: 'Quiz', m_quiz_d: 'Find it, name it, plane and window questions',
     case: 'Case', home: 'Home', progress: 'Your progress',
     answered: 'answered', correct: 'correct', weak: 'Needs practice',

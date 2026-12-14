@@ -1,6 +1,6 @@
 // wiciCT Learn - screens: home, CT basics, planes, atlas, quiz
 'use strict';
-const APP_VERSION = '0.2.0';
+const APP_VERSION = '0.3.0';
 const S = {
   caseId: localStorage.getItem('wcl.case') || null,
   cases: [], vol: null, screen: 'home', viewers: [],
@@ -67,7 +67,7 @@ function sliceSlider(v) {
 }
 function go(screen) {
   S.screen = screen;
-  ({ home, basics, planes, atlas, quiz })[screen]();
+  ({ home, basics, planes, atlas, quiz, contour })[screen]();
 }
 
 // ---------------- home
@@ -78,7 +78,7 @@ function home() {
   shell('', h('div', { class: 'home' },
     h('h1', {}, h('b', {}, 'wiciCT'), ' Learn'), h('p', { class: 'sub' }, t('appSub')),
     h('div', { class: 'tiles' },
-      tile('basics', ICONS.basics), tile('planes', ICONS.planes), tile('atlas', ICONS.atlas), tile('quiz', ICONS.quiz)),
+      tile('basics', ICONS.basics), tile('planes', ICONS.planes), tile('atlas', ICONS.atlas), tile('quiz', ICONS.quiz), tile('contour', ICONS.contour)),
     h('section', { class: 'card prog' }, h('h3', {}, t('progress')),
       h('div', { class: 'stats' }, h('div', {}, h('b', {}, S.prog.q), ' ', t('answered')), h('div', {}, h('b', {}, acc + '%'), ' ', t('correct'))),
       weak.length ? h('div', {}, h('div', { class: 'muted' }, t('weak')), h('div', { class: 'chips' }, weak.map(([id]) => h('span', { class: 'chip static' }, STRUCTURES[id].en)))) : null),
@@ -344,6 +344,7 @@ function runQuiz(types, pool, total) {
 }
 
 const ICONS = {
+  contour: '<svg viewBox="0 0 48 48" fill="none" stroke-width="2.5"><path d="M14 30c-4-8 2-18 11-18s13 8 10 15-9 9-14 8" stroke="#ffd600" stroke-linecap="round"/><path d="M30 36l8 8" stroke="#e3a33d" stroke-linecap="round"/><circle cx="24" cy="24" r="5" fill="#4cbf86" stroke="none"/></svg>',
   basics: '<svg viewBox="0 0 48 48"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><rect x="6" y="18" width="36" height="12" rx="2" fill="url(#g)" stroke="#4b93d6"/><path d="M16 14v20M32 14v20" stroke="#e3a33d" stroke-width="2"/></svg>',
   planes: '<svg viewBox="0 0 48 48" fill="none" stroke="#4b93d6" stroke-width="2"><path d="M8 30l16-8 16 8-16 8z"/><path d="M24 6v32" stroke="#e3a33d"/><path d="M10 14h28v14" stroke="#4cbf86"/></svg>',
   atlas: '<svg viewBox="0 0 48 48" fill="none" stroke-width="2"><ellipse cx="24" cy="25" rx="16" ry="13" stroke="#9aa2ac"/><path d="M12 22c4-6 10-6 12-2s-6 8-10 6" fill="#b05c3c" stroke="#d77"/><circle cx="31" cy="27" r="4" fill="#4b93d6" stroke="none"/><path d="M36 10l6-4" stroke="#e3a33d"/></svg>',

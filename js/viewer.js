@@ -148,6 +148,7 @@ class SliceViewer {
     if (u < 0 || v < 0 || u >= L.g.w || v >= L.g.h) return null;
     return { u, v };
   }
+  screenToPixelF(cx, cy) { const L = this.layout(); return { u: (cx - L.dx) / L.sx, v: (cy - L.dy) / L.sy }; }
   pixelToScreen(u, v) { const L = this.layout(); return { x: L.dx + (u + 0.5) * L.sx, y: L.dy + (v + 0.5) * L.sy }; }
   sample(u, v) {
     const [x, y, z] = this.vol.voxel(this.plane, this.slice, u, v);
@@ -211,6 +212,7 @@ class SliceViewer {
       ctx.beginPath(); ctx.arc(s.x, s.y, 9, 0, Math.PI * 2); ctx.stroke();
     }
     ctx.font = '600 15px -apple-system, "SF Pro Text", "Segoe UI", sans-serif';
+    if (this.post) this.post(ctx, L);
     if (this.showOrient) {
       const o = ORIENT[this.plane];
       ctx.fillStyle = '#e3a33d'; ctx.textBaseline = 'middle';
@@ -232,11 +234,14 @@ class SliceViewer {
     c.addEventListener('pointerdown', (e) => {
       c.setPointerCapture(e.pointerId);
       pts.set(e.pointerId, { x: e.offsetX, y: e.offsetY });
-      if (pts.size === 1) { start = { x: e.offsetX, y: e.offsetY, t: performance.now(), slice: this.slice, ww: this.ww, wl: this.wl, moved: false }; accum = 0; }
+      if (pts.size === 1) {
+        start = { x: e.offsetX, y: e.offsetY, t: performance.now(), slice: this.slice, ww: this.ww, wl: this.wl, moved: false }; accum = 0;
+        if (this.tool === 'draw' && this.onDraw && this.vol) { start.drawing = true; this.onDraw('start', this.screenToPixelF(e.offsetX, e.offsetY)); }
+      }
       if (pts.size === 2) {
         const [a, b] = [...pts.values()];
         pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2, zoom: this.zoom, panX: this.panX, panY: this.panY };
-        if (start) start.moved = true;
+        if (start) { start.moved = true; if (start.drawing) { start.drawing = false; this.onDraw('cancel'); } }
       }
     });
     c.addEventListener('pointermove', (e) => {
@@ -252,6 +257,7 @@ class SliceViewer {
         return;
       }
       if (!start) return;
+      if (start.drawing) { start.moved = true; this.onDraw('move', this.screenToPixelF(e.offsetX, e.offsetY)); return; }
       const dx = e.offsetX - start.x, dy = e.offsetY - start.y;
       if (!start.moved && Math.hypot(dx, dy) > 8) start.moved = true;
       if (!start.moved) return;
@@ -267,6 +273,7 @@ class SliceViewer {
       pts.delete(e.pointerId);
       if (pts.size < 2) pinch = null;
       if (pts.size === 0 && start) {
+        if (start.drawing) { this.onDraw('end'); start = null; return; }
         if (!start.moved && performance.now() - start.t < 500 && this.onTap && this.vol) {
           const px = this.screenToPixel(e.offsetX, e.offsetY);
           if (px) this.onTap({ ...px, ...this.sample(px.u, px.v) });
