@@ -1,5 +1,5 @@
 // wiciCT Learn offline cache. Bump VERSION when files change so iPads fetch the update.
-const VERSION = 'wcl-0.6.0';
+const VERSION = 'wcl-0.7.0';
 const SHELL = ['./', 'index.html', 'css/app.css', 'js/structures.js', 'js/i18n.js', 'js/viewer.js', 'js/contour.js', 'js/rt.js', 'js/rt_physics.js', 'js/rt_anim2.js', 'js/app.js', 'manifest.webmanifest',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'cases/index.json'];
 self.addEventListener('install', (e) => {

@@ -99,3 +99,11 @@ input[type=search] { width: 100%; background: #121417; border: 1px solid var(--l
 .animcap ol { margin: 0; padding-inline-start: 20px; }
 .animcap li { margin: 4px 0; line-height: 1.45; color: #c4cad1; transition: color .2s; }
 .animcap li.on { color: #ffd600; }
+
+/* password gate (protected build) */
+.gate { margin: auto; width: min(380px, 90vw); display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.gate h2 { margin: 0; } .gate-ic { width: 72px; height: 72px; border-radius: 16px; }
+.gate-pw { width: 100%; background: #121417; border: 1px solid var(--line2); border-radius: var(--r); padding: 12px; font-size: 17px; -webkit-user-select: text; user-select: text; }
+.gate-keep { display: flex; align-items: center; gap: 8px; color: var(--muted); } .gate-keep input { width: 20px; height: 20px; }
+.gate .btn.big { margin-top: 4px; width: 100%; } .gate-msg { min-height: 1.2em; margin: 0; color: var(--muted); } .gate-msg.err { color: var(--danger); }
+a.signout { color: var(--accent); }

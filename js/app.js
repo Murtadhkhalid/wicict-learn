@@ -1,6 +1,6 @@
 // wiciCT Learn - screens: home, CT basics, planes, atlas, quiz
 'use strict';
-const APP_VERSION = '0.6.0';
+const APP_VERSION = '0.7.0';
 const S = {
   caseId: localStorage.getItem('wcl.case') || null,
   cases: [], vol: null, screen: 'home', viewers: [],
@@ -83,7 +83,8 @@ function home() {
       h('div', { class: 'stats' }, h('div', {}, h('b', {}, S.prog.q), ' ', t('answered')), h('div', {}, h('b', {}, acc + '%'), ' ', t('correct'))),
       weak.length ? h('div', {}, h('div', { class: 'muted' }, t('weak')), h('div', { class: 'chips' }, weak.map(([id]) => h('span', { class: 'chip static' }, STRUCTURES[id].en)))) : null),
     h('p', { class: 'disc' }, t('disclaimer')),
-    h('p', { class: 'muted small' }, `v${APP_VERSION}`, window.EMBED ? ' · single-file offline version' : [' · ', t('install'), ' · ', h('span', { id: 'offl' }, '')]),
+    h('p', { class: 'muted small' }, `v${APP_VERSION}`, window.EMBED ? ' · single-file offline version' : [' · ', t('install'), ' · ', h('span', { id: 'offl' }, ''),
+      ...(window.wclSignOut ? [' · ', h('a', { href: '#', class: 'signout', onclick: (e) => { e.preventDefault(); if (confirm('Sign out of wiciCT Learn on this device?')) window.wclSignOut(); } }, 'Sign out')] : [])]),
     S.vol && S.vol.meta.source ? h('p', { class: 'muted small', dir: 'ltr' }, 'Case source: ' + S.vol.meta.source) : null,
   ), false);
 }
