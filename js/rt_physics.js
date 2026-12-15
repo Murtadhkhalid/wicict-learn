@@ -270,7 +270,8 @@ const RT_PHYSICS = {
       body: [
         'X-rays and gamma rays are the same thing, photons. The difference is <b>where they come from</b>.',
         '<b>Gamma rays</b> come from the <b>nucleus</b> during radioactive decay, for example Co-60 (used in older teletherapy units and Gamma Knife) or Tc-99m in nuclear medicine.',
-        '<b>X-rays</b> come from <b>electrons</b>. In a CT tube or a linac, fast electrons hit a target; as they are slowed by the nuclei they emit <b>bremsstrahlung</b> ("braking radiation") X-rays. A linac at "6 MV" accelerates electrons through about 6 million volts and produces an X-ray spectrum up to 6 MeV.',
+        '<b>X-rays</b> come from <b>electrons</b>. In a CT tube or a linac, fast electrons hit a target. Most X-rays are <b>bremsstrahlung</b> ("braking radiation"): electrons slowed by the nuclei emit a continuous spectrum of energies. A few are <b>characteristic X-rays</b> with fixed energies, emitted when an electron fills a vacancy in an inner shell.',
+        'A linac does not use a 6-million-volt supply: it accelerates electrons with high-frequency microwaves. In a "6 MV" beam the electrons reach about 6 MeV, so the X-ray spectrum runs up to about 6 MeV, with an average energy roughly one-third of the maximum.',
         'Diagnostic X-rays (CT) are kilovoltage (kV, tens of keV); therapy beams are megavoltage (MV, millions of eV). Higher energy beams penetrate deeper and spare the skin more.',
       ],
       quiz: [
@@ -281,8 +282,8 @@ const RT_PHYSICS = {
     {
       key: 'p_interact', animCap: ['A high-energy photon (yellow wave) comes in from the left.', 'It hits a loosely bound outer electron (Compton scattering).', 'The electron recoils and ionises the tissue along its path, and the photon continues in a new direction with lower energy and a longer wavelength (orange wave).'], title: 'How photons interact with tissue', anim: 'compton',
       body: [
-        '<b>Photoelectric effect</b>: the photon is fully absorbed and ejects an inner-shell electron. It dominates at low (kV) energies and depends strongly on atomic number, so bone and iodine contrast look bright on CT.',
-        '<b>Compton scattering</b>: the photon hits a loosely bound outer electron, gives it part of its energy and continues as a scattered photon of lower energy. It dominates in soft tissue for MV therapy beams, and it depends on electron density, not on Z.',
+        '<b>Photoelectric effect</b>: the photon is fully absorbed and ejects an inner-shell electron. Its probability rises steeply with atomic number and falls steeply with energy (about Z³/E³). In water and soft tissue it is the main interaction only up to about 25 keV, but in high-Z materials it stays strong at CT energies, so bone and iodine contrast look bright on CT.',
+        '<b>Compton scattering</b>: the photon hits a loosely bound outer electron, gives it part of its energy and continues as a scattered photon of lower energy. It is the main interaction in water and soft tissue from about 30 keV to 24 MeV, which covers all therapy X-ray beams. It is almost independent of Z and depends on electron density.',
         '<b>Pair production</b>: above 1.022 MeV a photon near a nucleus turns into an electron and a positron. It becomes more important at high energies.',
         'In all three, the photon\'s energy is handed to electrons, and those electrons deposit the dose. This is why we call photons indirectly ionising.',
       ],

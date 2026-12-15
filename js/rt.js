@@ -3,6 +3,7 @@
 'use strict';
 
 const RT_SOURCES = [
+  ['Khan FM, Gibbons JP. Khan\'s The Physics of Radiation Therapy, 5th ed. Lippincott Williams & Wilkins, 2014 (ISBN 978-1-4511-8245-3). Primary reference for the physics content.', ''],
   ['IAEA: Radiation Oncology Physics - A Handbook for Teachers and Students (Podgorsak, ed., 2005)', 'https://www.iaea.org/node/40955'],
   ['ICRU Report 83: Prescribing, Recording, and Reporting Intensity-Modulated Photon-Beam Therapy (2010)', 'https://www.icru.org/?p=100'],
   ['AAPM TG-263: Standardizing nomenclatures in radiation oncology (2018)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7437157'],
@@ -68,7 +69,7 @@ const RT_LEVELS = [{
       body: [
         'Absorbed dose is energy absorbed per mass: <b>1 Gray (Gy) = 1 joule per kilogram</b>. 1 Gy = 100 cGy (older notes use "rad"; 1 cGy = 1 rad).',
         'A prescription always states <b>total dose, number of fractions and dose per fraction</b>, for example 60 Gy in 30 fractions = 2 Gy per fraction, usually 5 fractions per week.',
-        '<b>Conventional fractionation</b> = 1.8 to 2 Gy per fraction. <b>Hypofractionation</b> = larger doses per fraction in fewer sessions (for example breast or prostate schedules). <b>SBRT / SABR</b> = very high doses in 1 to 8 fractions to small targets with very precise image guidance.',
+        '<b>Conventional fractionation</b> = 1.8 to 2 Gy per fraction. <b>Hypofractionation</b> = larger doses per fraction in fewer sessions (for example breast or prostate schedules). <b>SBRT / SABR</b> = very high doses per fraction (about 6 to 30 Gy) in five or fewer fractions to small, well-defined targets (up to about 5 cm), with strict immobilisation, motion management and image guidance.',
         'Common palliative schedules include 8 Gy in 1 fraction, 20 Gy in 5 fractions and 30 Gy in 10 fractions. The total dose alone does not describe the biological effect: 8 Gy once and 8 Gy as 4 × 2 Gy act very differently.',
       ],
       quiz: [
@@ -97,8 +98,8 @@ const RT_LEVELS = [{
       body: [
         '<b>GTV (gross tumour volume)</b>: the tumour you can see or feel, on imaging or examination.',
         '<b>CTV (clinical target volume)</b>: GTV plus the tissue that may contain microscopic disease (for example a margin around the tumour or nodal regions). It is an anatomical, clinical decision.',
-        '<b>ITV (internal target volume)</b>: CTV enlarged for internal motion such as breathing (often from 4D-CT).',
-        '<b>PTV (planning target volume)</b>: CTV (or ITV) plus a geometric margin for set-up error and uncertainty, so the CTV gets the planned dose every day.',
+        '<b>ITV (internal target volume)</b>: CTV plus an internal margin for internal physiological motion (such as breathing) and changes in the size, shape and position of the CTV (often assessed with 4D-CT).',
+        '<b>PTV (planning target volume)</b>: CTV with the internal margin plus a set-up margin for patient movement and set-up uncertainty, so the CTV gets the planned dose every day. The two margins are combined, not simply added.',
         '<b>OAR (organ at risk)</b>: normal tissue whose tolerance may limit the dose, for example spinal cord, lungs, heart, kidneys, rectum. A <b>PRV</b> (planning organ-at-risk volume) adds a margin to a critical OAR such as the spinal cord.',
         'These definitions come from the ICRU reports (50, 62 and 83). Practise outlining OARs in the Contouring practice module.',
       ],
@@ -151,7 +152,7 @@ function rtbasics() {
           h('span', { class: 'sname' }, h('span', { class: 'en' }, ls.title)),
           p ? h('span', { class: 'muted small', style: 'margin-inline-start:auto' }, `${p.score}/${p.of}`) : '');
       })))),
-    h('section', { class: 'card' }, h('h3', {}, 'Sources'), h('ul', { class: 'src' }, RT_SOURCES.map(([n, u]) => h('li', {}, h('a', { href: u, target: '_blank', rel: 'noopener' }, n))))),
+    h('section', { class: 'card' }, h('h3', {}, 'Sources'), h('ul', { class: 'src' }, RT_SOURCES.map(([n, u]) => h('li', {}, u ? h('a', { href: u, target: '_blank', rel: 'noopener' }, n) : n)))),
     h('p', { class: 'disc' }, 'For education only. Follow your department protocols for clinical decisions.')));
 }
 
