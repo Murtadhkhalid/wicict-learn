@@ -6,6 +6,7 @@ Education only, not for diagnosis.
 
 ## Folders
 - web/     the app (static files). Serve over HTTPS; on the iPad open it in Safari, then Share > Add to Home Screen. After the first visit it works offline.
+- See DEVELOPMENT.md for the full handover and code map.
 - tools/make_case.py   turns a CT (NIfTI or DICOM folder) + TotalSegmentator `total` label map into a teaching case under web/cases/<id>/, then add the case to web/cases/index.json and bump VERSION in web/sw.js.
 
 ## Add a case (on the Mac)
