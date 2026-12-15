@@ -92,7 +92,7 @@ function home() {
 // ---------------- CT basics
 const BASICS_TEXT = {
   en: [
-    ['What a CT pixel means', 'Each pixel stores the X-ray attenuation of that tissue in Hounsfield units (HU). Water is 0 HU and air is -1000 HU by definition. Tap the image to read the HU value under your finger.'],
+    ['What a CT pixel means', 'Each pixel stores the X-ray attenuation of that tissue in Hounsfield units (HU). By definition water is 0 HU and a vacuum is -1000 HU; air attenuates almost nothing, so it is about -1000 HU. Tap the image to read the HU value under your finger.'],
     ['Why we use windows', 'A CT holds about 4000 HU levels, but the eye sees only about 100 grey shades. A window shows a chosen range of HU. Width (W) is how many HU are spread from black to white. Level (L) is the HU in the middle of the range. Everything below the range is black and everything above it is white.'],
     ['Narrow vs wide', 'A narrow window (liver W150) makes small density differences visible. A wide window (lung W1500, bone W1800) shows a large range, such as air and lung or cortical and medullary bone.'],
     ['Try it', 'Pick a preset, then switch to Window mode and drag. Left/right changes the width, up/down changes the level. Find the liver, the fat and the bones in each preset.'],
