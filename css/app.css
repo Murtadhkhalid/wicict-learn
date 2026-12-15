@@ -94,3 +94,8 @@ input[type=search] { width: 100%; background: #121417; border: 1px solid var(--l
 .rt .srow { width: 100%; }
 .figbox.anim { padding: 6px; background: #121418; }
 .animc { display: block; width: 100%; }
+.animcap { text-align: left; padding: 8px 10px 4px; border-top: 1px solid var(--line); margin-top: 6px; }
+.animcap .capt { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted, #9aa2ac); margin-bottom: 4px; }
+.animcap ol { margin: 0; padding-inline-start: 20px; }
+.animcap li { margin: 4px 0; line-height: 1.45; color: #c4cad1; transition: color .2s; }
+.animcap li.on { color: #ffd600; }

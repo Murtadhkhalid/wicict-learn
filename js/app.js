@@ -1,6 +1,6 @@
 // wiciCT Learn - screens: home, CT basics, planes, atlas, quiz
 'use strict';
-const APP_VERSION = '0.5.0';
+const APP_VERSION = '0.6.0';
 const S = {
   caseId: localStorage.getItem('wcl.case') || null,
   cases: [], vol: null, screen: 'home', viewers: [],

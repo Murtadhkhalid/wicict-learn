@@ -15,7 +15,11 @@ function animCanvas(host, height, draw) {
     if (c.width !== Math.round(w * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
-    draw(ctx, w, h, (now - t0) / 1000);
+    const step = draw(ctx, w, h, (now - t0) / 1000);
+    if (typeof step === 'number' && step !== c._step) {
+      c._step = step;
+      host.querySelectorAll('.animcap li').forEach((li, k) => li.classList.toggle('on', k === step));
+    }
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
@@ -102,6 +106,7 @@ const ANIM = {
         if (p > 0.45 && p < 0.6) { ctx.beginPath(); ctx.arc(hitX, cy, 22 * ((p - 0.45) / 0.15) + 4, 0, Math.PI * 2); ctx.strokeStyle = COL.photon; ctx.stroke(); }
       }
       txt(ctx, p < 0.4 ? '1. Radiation arrives with enough energy…' : '2. …to knock an electron out: IONISATION', w / 2, h - 14, COL.text, 13);
+      return p < 0.4 ? 0 : p < 0.6 ? 1 : 2;
     });
   },
   penetration(host) {
@@ -141,6 +146,7 @@ const ANIM = {
       const [ex, ey] = path(p); dot(ctx, ex, ey, 6, COL.e, '−');
       if (p > 0.5) { const q = ease((p - 0.5) / 0.5); const [bx, by] = path(0.5); wave(ctx, bx, by, bx + 30 + q * 170, by - 10 - q * 50, 12, 5, t * 16, COL.photon, 2.2); txt(ctx, 'X-ray photon', bx + 210, by - 70, COL.photon, 12, 'left'); }
       txt(ctx, 'A fast electron is slowed by the nucleus and the lost energy leaves as an X-ray (bremsstrahlung)', w / 2, 16, COL.text, 12);
+      return p < 0.42 ? 0 : p < 0.58 ? 1 : 2;
     });
   },
   compton(host) {
@@ -155,6 +161,7 @@ const ANIM = {
         txt(ctx, 'recoil electron (ionises along its track)', cx + 180, cy + 100, COL.e, 12);
       }
       txt(ctx, 'Compton scattering: the main interaction of MV therapy photons in tissue', w / 2, h - 12, COL.text, 12);
+      return p < 0.45 ? 0 : p < 0.6 ? 1 : 2;
     });
   },
   decay(host) {
@@ -208,7 +215,7 @@ const ANIM = {
 const RT_PHYSICS = {
   key: 'P1', title: 'Level 1 - Radiation physics basics', lessons: [
     {
-      key: 'p_atom', title: 'The atom', anim: 'atom',
+      key: 'p_atom', animCap: ['The red balls with + are protons and the grey balls are neutrons. Together they make the small, heavy nucleus in the centre.', 'The blue balls with − are electrons. They move around the nucleus in shells: 2 in the inner shell and 4 in the outer shell for carbon.', 'Electrons in the inner shell are held more tightly (higher binding energy) than the outer ones.'], title: 'The atom', anim: 'atom',
       body: [
         'Everything is made of atoms. An atom has a small, heavy <b>nucleus</b> with positive <b>protons</b> and neutral <b>neutrons</b>, surrounded by negative <b>electrons</b> arranged in shells.',
         'The number of protons (the atomic number, <b>Z</b>) decides the element. Atoms of the same element with different numbers of neutrons are <b>isotopes</b>, for example C-12 and C-14. Unstable isotopes are <b>radioactive</b>.',
@@ -220,7 +227,7 @@ const RT_PHYSICS = {
       ],
     },
     {
-      key: 'p_radiation', title: 'What is radiation?', anim: 'spectrum',
+      key: 'p_radiation', animCap: ['The moving wave is electromagnetic radiation. From left to right the wavelength gets shorter and each photon carries more energy.', 'Radio, microwave, infrared and visible light (left) do not have enough energy per photon to ionise.', 'The red zone on the right (high-energy UV, X-rays, gamma) is ionising radiation, the kind used in CT and radiotherapy.'], title: 'What is radiation?', anim: 'spectrum',
       body: [
         '<b>Radiation</b> is energy travelling through space, either as <b>electromagnetic waves</b> (photons) or as moving <b>particles</b> (such as electrons, protons, alpha particles, neutrons).',
         'All electromagnetic radiation travels at the speed of light. The shorter the wavelength (the higher the frequency), the more energy each photon carries.',
@@ -232,7 +239,7 @@ const RT_PHYSICS = {
       ],
     },
     {
-      key: 'p_ionising', title: 'What does "ionising" mean?', anim: 'ionisation',
+      key: 'p_ionising', animCap: ['A yellow wave (photon) travels towards the atom.', 'It hits an electron and gives it more energy than its binding energy (the yellow flash).', 'The electron flies away as a free electron, and the atom, now missing one negative charge, becomes a positive ion (red ring).'], title: 'What does "ionising" mean?', anim: 'ionisation',
       body: [
         '<b>Ionisation</b> is when radiation gives an electron enough energy to leave its atom. The atom becomes a <b>positive ion</b> and a free electron is released. If the energy is smaller, the electron only jumps to a higher shell (<b>excitation</b>).',
         'Radiation is called <b>ionising</b> when each photon or particle carries enough energy to do this, roughly 10 eV or more (1 eV = the energy an electron gains across 1 volt).',
@@ -245,7 +252,7 @@ const RT_PHYSICS = {
       ],
     },
     {
-      key: 'p_types', title: 'Types of ionising radiation', anim: 'penetration',
+      key: 'p_types', animCap: ['Each row sends one type of radiation from left to right towards four barriers: paper, aluminium, lead and water/concrete.', 'Alpha (red, large) stops at the paper. Beta (blue, small, wobbling) passes paper but stops in the aluminium.', 'Gamma/X photons (yellow waves) pass paper and aluminium; lead absorbs many of them but some still get through, so lead reduces but never fully stops them.', 'Neutrons (grey) pass paper, aluminium and lead and are stopped in the hydrogen-rich water/concrete.'], title: 'Types of ionising radiation', anim: 'penetration',
       body: [
         '<b>Alpha (α)</b>: 2 protons + 2 neutrons. Heavy and charged, very short range (stopped by paper or the outer skin), but very damaging inside the body.',
         '<b>Beta (β)</b>: fast electrons (β−) or positrons (β+) from the nucleus. Range of millimetres in tissue; stopped by a few mm of plastic or aluminium. Lu-177 and I-131 emit β− used for therapy; F-18 emits β+ used for PET.',
@@ -259,7 +266,7 @@ const RT_PHYSICS = {
       ],
     },
     {
-      key: 'p_xgamma', title: 'X-rays and gamma rays', anim: 'brems',
+      key: 'p_xgamma', animCap: ['A fast electron (blue) travels towards a heavy nucleus, like the tungsten target of a linac or CT tube.', 'The positive nucleus pulls on it and bends its path, so the electron slows down.', 'The energy it loses leaves as an X-ray photon (yellow wave). This is bremsstrahlung, braking radiation.'], title: 'X-rays and gamma rays', anim: 'brems',
       body: [
         'X-rays and gamma rays are the same thing, photons. The difference is <b>where they come from</b>.',
         '<b>Gamma rays</b> come from the <b>nucleus</b> during radioactive decay, for example Co-60 (used in older teletherapy units and Gamma Knife) or Tc-99m in nuclear medicine.',
@@ -272,7 +279,7 @@ const RT_PHYSICS = {
       ],
     },
     {
-      key: 'p_interact', title: 'How photons interact with tissue', anim: 'compton',
+      key: 'p_interact', animCap: ['A high-energy photon (yellow wave) comes in from the left.', 'It hits a loosely bound outer electron (Compton scattering).', 'The electron recoils and ionises the tissue along its path, and the photon continues in a new direction with lower energy and a longer wavelength (orange wave).'], title: 'How photons interact with tissue', anim: 'compton',
       body: [
         '<b>Photoelectric effect</b>: the photon is fully absorbed and ejects an inner-shell electron. It dominates at low (kV) energies and depends strongly on atomic number, so bone and iodine contrast look bright on CT.',
         '<b>Compton scattering</b>: the photon hits a loosely bound outer electron, gives it part of its energy and continues as a scattered photon of lower energy. It dominates in soft tissue for MV therapy beams, and it depends on electron density, not on Z.',
@@ -285,7 +292,7 @@ const RT_PHYSICS = {
       ],
     },
     {
-      key: 'p_decay', title: 'Radioactive decay and half-life', anim: 'decay',
+      key: 'p_decay', animCap: ['Each green dot is one radioactive nucleus. When it decays it flashes yellow and turns grey.', 'You cannot predict which dot decays next, but the count falls at a steady rate.', 'The green line on the graph is the count you are watching; the dashed line is the theoretical curve A = A₀·e^(−λt).', 'At each T½ mark about half of the remaining dots are left: 50%, 25%, 12.5%, 6.25%.'], title: 'Radioactive decay and half-life', anim: 'decay',
       body: [
         'Unstable nuclei decay at random, but a large number of them decays at a predictable rate. <b>Activity</b> is the number of decays per second: 1 becquerel (Bq) = 1 decay/s; the old unit is the curie, 1 mCi = 37 MBq.',
         'The <b>half-life (T½)</b> is the time for the activity to fall to half. After 1 T½ 50% remains, after 2 T½ 25%, after 3 T½ 12.5%, and so on: A = A₀ · e<sup>−λt</sup>, with λ = ln2 / T½.',
@@ -297,7 +304,7 @@ const RT_PHYSICS = {
       ],
     },
     {
-      key: 'p_inverse', title: 'Distance: the inverse square law', anim: 'inverse',
+      key: 'p_inverse', animCap: ['Radiation leaves the point source (yellow) in straight lines and spreads out.', 'The blue detectors at 1, 2 and 3 times the distance each catch radiation that is spread over a bigger area: 1, 4 and 9 squares.', 'So the dose rate is 1, then 1/4, then 1/9. Stepping back is one of the easiest ways to reduce your dose.'], title: 'Distance: the inverse square law', anim: 'inverse',
       body: [
         'From a small (point) source, radiation spreads out in all directions. At twice the distance the same radiation covers four times the area, so the dose rate falls to <b>one quarter</b>.',
         '<b>Dose rate ∝ 1 / distance²</b>. Doubling the distance gives 1/4, tripling gives 1/9.',

@@ -162,7 +162,7 @@ function rtLesson(lv, i) {
   shell(t('m_rtbasics'), h('div', { class: 'home rt' },
     h('div', { class: 'muted small' }, `${lv.title} · Lesson ${i + 1} of ${lv.lessons.length}`),
     h('h2', {}, ls.title),
-    ls.fig ? h('div', { class: 'figbox', html: ls.fig }) : '',
+    ls.fig && !ls.anim ? h('div', { class: 'figbox', html: ls.fig }) : '',
     animBox,
     h('section', { class: 'card lessonbody' }, ls.body.map((b) => h('p', { html: b }))),
     ls.key === 'volumes' ? h('button', { class: 'btn', onclick: () => go('contour') }, 'Open contouring practice') : '',
@@ -172,7 +172,10 @@ function rtLesson(lv, i) {
       h('button', { class: 'btn', onclick: () => go('rtbasics') }, 'All lessons'),
       i + 1 < lv.lessons.length ? h('button', { class: 'btn primary', onclick: () => rtLesson(lv, i + 1) }, 'Next lesson →') : '')));
   document.querySelector('main.main').scrollTop = 0;
-  if (animBox && typeof ANIM !== 'undefined' && ANIM[ls.anim]) ANIM[ls.anim](animBox);
+  if (animBox && typeof ANIM !== 'undefined' && ANIM[ls.anim]) {
+    ANIM[ls.anim](animBox);
+    if (ls.animCap) animBox.append(h('div', { class: 'animcap' }, h('div', { class: 'capt' }, 'What you see in the animation'), h('ol', {}, ls.animCap.map((c) => h('li', { html: c })))));
+  }
   let answered = 0, score = 0;
   ls.quiz.forEach(([q, opts, ans]) => {
     const order = shuffle(opts.map((o, k) => k));
