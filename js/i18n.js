@@ -8,6 +8,7 @@ const I18N = {
     m_planes: 'Planes & orientation', m_planes_d: 'Axial, coronal, sagittal and the radiological convention',
     m_atlas: 'Anatomy atlas', m_atlas_d: 'Tap any structure to learn its name',
     m_rtbasics: 'Radiotherapy basics', m_rtbasics_d: 'Step-by-step lessons from the very basics, with self-checks',
+    m_tumours: 'Tumour cases', m_tumours_d: 'Radiotherapy: find real tumours on CT, then compare with the expert outline',
     m_contour: 'Contouring practice', m_contour_d: 'Radiotherapy: outline organs at risk and get a Dice score',
     m_quiz: 'Quiz', m_quiz_d: 'Find it, name it, plane and window questions',
     case: 'Case', home: 'Home', progress: 'Your progress',
