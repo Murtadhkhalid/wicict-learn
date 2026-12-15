@@ -57,10 +57,10 @@ Object.assign(ANIM, {
           ellipse(ctx, cx, cy, 16, 13, `rgb(${TUM})`, `rgba(${TUM},.5)`);
         } else if (k === 1) {
           ellipse(ctx, cx, cy, 30, 24, `rgb(${TUM})`, `rgba(${TUM},.35)`);
-          [[18, '200%'], [32, '100%'], [52, '50%']].forEach(([r, l], i) => {
+          [[18, '200%'], [25.5, '100%'], [36, '50%']].forEach(([r, l], i) => {
             const pulse = 0.5 + 0.5 * Math.sin(t * 3 - i);
             ellipse(ctx, cx, cy, r, r * 0.85, `rgba(255,214,0,${0.9 - i * 0.25 - pulse * 0.15})`, null, 1.5);
-            txt(ctx, l, cx + r + 4, cy - r * 0.6, COL.photon, 10, 'left');
+            if (i === 0) txt(ctx, l, cx - r - 3, cy, COL.photon, 10, 'right'); else if (i === 1) txt(ctx, l, cx, cy - r * 0.85 - 7, COL.photon, 10); else txt(ctx, l, cx + r + 3, cy, COL.photon, 10, 'left'); // inverse square: 200% at r, 100% at r·√2, 50% at 2r
           });
           dot(ctx, cx, cy, 4, COL.photon); txt(ctx, 'sealed source', cx, cy + 75, COL.muted, 11);
         } else {
