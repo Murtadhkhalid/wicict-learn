@@ -61,6 +61,7 @@ def main():
     ap.add_argument("--inplane", type=float, default=1.0, help="in-plane pixel size in mm")
     ap.add_argument("--zspacing", type=float, default=2.5, help="slice spacing in mm (never finer than the source)")
     ap.add_argument("--max-dim", type=int, default=320)
+    ap.add_argument("--hu-step", type=int, default=2, help="round HU to this step (smaller files; 2-4 HU is below CT noise)")
     a = ap.parse_args()
     from scipy.ndimage import zoom
 
@@ -97,7 +98,7 @@ def main():
 
     ct = np.ascontiguousarray(ct[::-1, ::-1, :].transpose(2, 1, 0))
     mask = np.ascontiguousarray(mask[::-1, ::-1, :].transpose(2, 1, 0))
-    ct = np.clip(np.rint(ct / 2) * 2, -1024, 3070).astype("<i2")
+    ct = np.clip(np.rint(ct / a.hu_step) * a.hu_step, -1024, 3070).astype("<i2")
     ct[ct < -950] = -1000
     nz, ny, nx = ct.shape
 

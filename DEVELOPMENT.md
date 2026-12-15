@@ -62,18 +62,24 @@ Created and developed by Murtadha Khalid.
   - Array order is [z][row][col]: col 0 = patient right, row 0 = anterior, z 0 = inferior.
   - Files are decoded in the browser with DecompressionStream.
 
-## 4b. Tumour cases (in `tumours/`, v0.7.0)
-- Home tile **Tumour cases** (`js/tumours.js`): an intro lesson (animation + synced steps + MCQ) and 5 real CT cases. In each case the learner scrolls and taps to find the tumour (hit = within 5 mm), then reveals the expert outline (GTV, red), the organ of origin (green, where labelled) and an illustrative 3D margin of 5/10/15 mm. Each case has findings, RT relevance with Khan chapter/page citations, and an MCQ. Progress: localStorage `wcl.tum`.
+## 4b. Tumour cases (in `tumours/`, v0.7.0, upgraded in v0.8.0)
+- Home tile **Tumour cases** (`js/tumours.js`): an intro lesson (animation + synced steps + MCQ) and 9 real CT cases. In each case the learner scrolls and taps to find the tumour (hit = within 5 mm), then reveals the expert outline (GTV, red), the organ of origin (green, where labelled) and an illustrative 3D margin of 5/10/15 mm. Each case has findings, RT relevance with Khan chapter/page citations, and an MCQ. Progress: localStorage `wcl.tum`.
 - **Source:** Medical Segmentation Decathlon, CC BY-SA 4.0 (http://medicaldecathlon.com, Antonelli et al. Nat Commun 2022). Labels are expert research tumour labels on diagnostic CT, not RT planning contours. The ShareAlike licence applies to the case files in `tumours/`.
 
-  | id | MSD source | Tumour (measured from label) | Size |
-  |---|---|---|---|
-  | lung-nodule | Task06_Lung lung_062 | 4.9 cm³, 25 mm, left upper lung | 1.8 MB |
-  | lung-mass | Task06_Lung lung_064 | 90 cm³, 70 mm, anterior left upper chest | 2.9 MB |
-  | liver-lesion | Task03_Liver liver_22 | 29 cm³, 48 mm, hypodense | 1.5 MB |
-  | pancreas-tumour | Task07_Pancreas pancreas_070 | 39 cm³, 50 mm, pancreatic head | 1.9 MB |
-  | pelvic-bowel | Task10_Colon colon_155 | 27 cm³, 55 mm, rectosigmoid region | 0.9 MB |
-- **Package format:** `tumours/index.json` holds dims, spacing and measured stats; each case folder has `ct.bin.gz` (int16 HU, rounded to even values, air outside the body = -1000) and `mask.bin.gz` (uint8: 1 = tumour, 2 = organ). Same array order as the anatomy cases. Only a slab of about ±3-4 cm around the tumour is kept. Built with `tools/make_tumour_case.py`. The MSD tar files on `msd-for-monai.s3-us-west-2.amazonaws.com` are uncompressed, so single cases can be fetched with HTTP range requests.
+  | id | MSD source (source slice) | Tumour (measured from label) |
+  |---|---|---|
+  | lung-nodule | Task06_Lung lung_062 (1.25 mm) | 5 cm³, 24 mm, left upper lung |
+  | lung-rll-mass | Task06_Lung lung_014 (0.62 mm) | 32 cm³, 47 mm, posterior right lung |
+  | lung-hilar | Task06_Lung lung_022 (0.62 mm) | 59 cm³, irregular, next to right hilum |
+  | lung-apex | Task06_Lung lung_031 (1.25 mm) | 71 cm³, posterior right apex |
+  | lung-mass | Task06_Lung lung_064 (1.24 mm) | 90 cm³, 74 mm, anterior left upper chest |
+  | liver-lesion | Task03_Liver liver_82 (0.8 mm) | 45 cm³, hypodense, anterior liver |
+  | liver-right | Task08_HepaticVessel hepaticvessel_424 (1.5 mm) | 31 cm³, hypodense, lower right lobe |
+  | pancreas-tumour | Task07_Pancreas pancreas_070 (2.5 mm) | 40 cm³, pancreatic head |
+  | pelvic-bowel | Task10_Colon colon_185 (1.5 mm) | 17 cm³, sigmoid colon |
+- Built at about 0.9-1.1 mm pixels and 2 mm slices (pancreas 2.5 mm): `--max-dim 384 --inplane 0.9 --zspacing 2`. 37 MB in total.
+- **Offline:** tumour files are NOT pre-cached at install (to keep the install small). Each case is cached the first time it is opened, and the list has a "Save all cases for offline use" button. They live in their own cache `wcl-tumours-2` (TCACHE in `sw.js`, TUM_CACHE_NAME in `js/tumours.js`), which survives app updates. **Change both names when any file in `tumours/` changes.**
+- **Package format:** `tumours/index.json` holds dims, spacing, byte size and measured stats; each case folder has `ct.bin.gz` (int16 HU, rounded to even values, air outside the body = -1000) and `mask.bin.gz` (uint8: 1 = tumour, 2 = organ). Same array order as the anatomy cases. Only a slab of about ±2-3.5 cm around the tumour is kept. Built with `tools/make_tumour_case.py`. The MSD tar files on `msd-for-monai.s3-us-west-2.amazonaws.com` are uncompressed, so single cases can be fetched with HTTP range requests.
 - **Not available yet:** head and neck, brain, breast, prostate, cervix, oesophagus. These need TCIA RT collections (with RTSTRUCT GTVs, licence to be checked per collection); TCIA was not reachable from the build environment.
 
 ## 5. Code map
