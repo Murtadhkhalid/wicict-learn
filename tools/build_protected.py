@@ -4,10 +4,11 @@
 Usage:
   WCL_PASSWORD='...' python3 tools/build_protected.py SRC_DIR OUT_DIR
 
-All app scripts (in index.html order) are joined and encrypted with AES-256-GCM into OUT/app.enc.
+All app scripts (read from the source index.html, in order) are joined and encrypted with AES-256-GCM into OUT/app.enc.
 The key is PBKDF2-SHA256(password, random 16-byte salt, 600000 iterations), matching js/gate.js.
 OUT/index.html loads only js/gate.js, which asks for the password and decrypts the app in the browser.
-CSS, icons, manifest and the open-licence CT cases are copied unencrypted.
+Everything else at the top level (CSS, icons, manifest, cases/, tumours/...) is copied unencrypted;
+source-only files (js/, tools/, docs, sw.js and index.html are rewritten) are left out.
 Every build uses a fresh salt, so changing the password signs every device out.
 Needs: pip install cryptography
 """
@@ -15,7 +16,8 @@ import hashlib, json, os, re, shutil, sys
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 ITER = 600000
-APP_JS = ['js/structures.js', 'js/i18n.js', 'js/viewer.js', 'js/contour.js', 'js/rt.js', 'js/rt_physics.js', 'js/rt_anim2.js', 'js/app.js']
+# not published: source-only files and folders
+SKIP = {'.git', '.github', '.claude', 'js', 'tools', 'index.html', 'sw.js', 'README.md', 'DEVELOPMENT.md', 'CLAUDE.md', 'CNAME'}
 
 def main():
     if len(sys.argv) != 3:
@@ -26,10 +28,10 @@ def main():
         sys.exit('Set WCL_PASSWORD (at least 10 characters; a 3-4 word passphrase is best).')
     rd = lambda p: open(os.path.join(src, p), encoding='utf-8').read()
 
-    # the order in index.html must match APP_JS, otherwise the bundle would differ from the dev site
-    found = re.findall(r'<script src="(js/[^"]+)"></script>', rd('index.html'))
-    if found != APP_JS:
-        sys.exit(f'index.html script list changed: {found}. Update APP_JS in this tool.')
+    # app scripts, in the same order as the source index.html loads them
+    APP_JS = re.findall(r'<script src="(js/[^"]+)"></script>', rd('index.html'))
+    if not APP_JS or 'js/gate.js' in APP_JS:
+        sys.exit(f'Unexpected script list in index.html: {APP_JS}')
 
     if os.path.exists(out):
         for name in os.listdir(out):  # keep .git and CNAME of a deploy repo
@@ -39,11 +41,12 @@ def main():
             shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     os.makedirs(out, exist_ok=True)
 
-    for d in ('css', 'icons', 'cases'):
-        shutil.copytree(os.path.join(src, d), os.path.join(out, d))
-    for f in ('manifest.webmanifest', '.nojekyll'):
-        if os.path.exists(os.path.join(src, f)):
-            shutil.copy(os.path.join(src, f), os.path.join(out, f))
+    # everything else (css, icons, manifest, cases/, tumours/, ...) is copied as is
+    for name in sorted(os.listdir(src)):
+        if name in SKIP or name.endswith('.swiftpm') or os.path.abspath(os.path.join(src, name)) == os.path.abspath(out):
+            continue
+        p = os.path.join(src, name)
+        shutil.copytree(p, os.path.join(out, name)) if os.path.isdir(p) else shutil.copy(p, os.path.join(out, name))
     os.makedirs(os.path.join(out, 'js'))
     shutil.copy(os.path.join(src, 'js/gate.js'), os.path.join(out, 'js/gate.js'))
 
@@ -58,7 +61,11 @@ def main():
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(html)
 
     sw = rd('sw.js')
-    sw = re.sub(r"'js/structures\.js'.*?'js/app\.js', ", "'js/gate.js', 'app.enc', ", sw, flags=re.S)
+    for js in APP_JS:  # the plain scripts are not published; cache the gate and the encrypted bundle instead
+        if f"'{js}', " not in sw:
+            sys.exit(f'{js} is not in the SHELL list of sw.js')
+        sw = sw.replace(f"'{js}', ", '')
+    sw = sw.replace("'index.html', ", "'index.html', 'js/gate.js', 'app.enc', ", 1)
     if "'app.enc'" not in sw:
         sys.exit('Could not rewrite the SHELL list in sw.js')
     open(os.path.join(out, 'sw.js'), 'w', encoding='utf-8').write(sw)

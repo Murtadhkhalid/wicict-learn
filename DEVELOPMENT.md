@@ -85,13 +85,13 @@ Created and developed by Murtadha Khalid.
 - **How:** `tools/build_protected.py` joins all app scripts (index.html order) and encrypts them with AES-256-GCM into `app.enc` (`WCL1` | 16 B salt | 12 B IV | ciphertext). Key = PBKDF2-SHA256(password, salt, 600 000 iterations). The built `index.html` loads only `js/gate.js`, which asks for the password and decrypts in the browser with Web Crypto. A wrong password fails the GCM tag check.
 - **Keep me signed in:** stores the derived key (never the password) in localStorage `wcl.key`, so the iPad opens offline without asking. The home footer then shows **Sign out**.
 - **Changing the password:** rebuild with the new password and deploy. The new random salt signs every device out.
-- **Not encrypted:** CSS, icons, manifest and the open-licence CT cases (CC BY 4.0, already public on Zenodo).
+- **Not encrypted:** CSS, icons, manifest and the open-licence CT data folders (`cases/`, and `tumours/` when present).
 - **Limits:** one shared password, so a resident can pass it on; it is only as strong as the password (use a 3-4 word passphrase). The protection only works if the plain source is not public, so the source must live in a private repo and only the built output is published.
-- **When adding a script:** also add it to `APP_JS` in `tools/build_protected.py` (the tool stops if index.html and APP_JS differ).
+- **When adding a script:** nothing extra; the tool reads the script list from `index.html` and drops those files from the `SHELL` list in `sw.js`. New data folders at the top level are copied automatically.
 
 ## 6. How to add a lesson level
 1. Create a new `js/rt_<topic>.js` that pushes `{key, title, lessons:[...]}` into `RT_LEVELS`. Give each lesson an `anim` (an entry in `ANIM`) and an `animCap` list.
-2. Add the script to `index.html`, the `SHELL` list in `sw.js`, `tools/build_single.py`, and `APP_JS` in `tools/build_protected.py`.
+2. Add the script to `index.html`, the `SHELL` list in `sw.js`, and `tools/build_single.py`.
 3. Bump the versions, test at 1080x810 (both orientations), then push to `main`. GitHub Pages deploys in about 1 minute.
 
 ## 7. Testing done so far
