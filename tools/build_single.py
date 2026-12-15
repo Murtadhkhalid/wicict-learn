@@ -14,7 +14,11 @@ for c in cases:
     embed['meta'][base] = json.load(open(os.path.join(web, base, 'case.json')))
     for f in ('ct.bin.gz', 'labels.bin.gz'):
         embed['files'][f'{base}/{f}'] = b64(f'{base}/{f}')
-js = ''.join(f'<script>\n{rd(p)}\n</script>\n' for p in ('js/structures.js', 'js/i18n.js', 'js/viewer.js', 'js/contour.js', 'js/rt.js', 'js/rt_physics.js', 'js/rt_anim2.js'))
+embed['tumours'] = json.load(open(os.path.join(web, 'tumours/index.json')))
+for c in embed['tumours']:
+    for f in ('ct.bin.gz', 'mask.bin.gz'):
+        embed['files'][f"tumours/{c['id']}/{f}"] = b64(f"tumours/{c['id']}/{f}")
+js = ''.join(f'<script>\n{rd(p)}\n</script>\n' for p in ('js/structures.js', 'js/i18n.js', 'js/viewer.js', 'js/contour.js', 'js/rt.js', 'js/rt_physics.js', 'js/rt_anim2.js', 'js/tumours.js'))
 html = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">

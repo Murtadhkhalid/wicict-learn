@@ -62,8 +62,22 @@ Created and developed by Murtadha Khalid.
   - Array order is [z][row][col]: col 0 = patient right, row 0 = anterior, z 0 = inferior.
   - Files are decoded in the browser with DecompressionStream.
 
+## 4b. Tumour cases (in `tumours/`, v0.7.0)
+- Home tile **Tumour cases** (`js/tumours.js`): an intro lesson (animation + synced steps + MCQ) and 5 real CT cases. In each case the learner scrolls and taps to find the tumour (hit = within 5 mm), then reveals the expert outline (GTV, red), the organ of origin (green, where labelled) and an illustrative 3D margin of 5/10/15 mm. Each case has findings, RT relevance with Khan chapter/page citations, and an MCQ. Progress: localStorage `wcl.tum`.
+- **Source:** Medical Segmentation Decathlon, CC BY-SA 4.0 (http://medicaldecathlon.com, Antonelli et al. Nat Commun 2022). Labels are expert research tumour labels on diagnostic CT, not RT planning contours. The ShareAlike licence applies to the case files in `tumours/`.
+
+  | id | MSD source | Tumour (measured from label) | Size |
+  |---|---|---|---|
+  | lung-nodule | Task06_Lung lung_062 | 4.9 cm³, 25 mm, left upper lung | 1.8 MB |
+  | lung-mass | Task06_Lung lung_064 | 90 cm³, 70 mm, anterior left upper chest | 2.9 MB |
+  | liver-lesion | Task03_Liver liver_22 | 29 cm³, 48 mm, hypodense | 1.5 MB |
+  | pancreas-tumour | Task07_Pancreas pancreas_070 | 39 cm³, 50 mm, pancreatic head | 1.9 MB |
+  | pelvic-bowel | Task10_Colon colon_155 | 27 cm³, 55 mm, rectosigmoid region | 0.9 MB |
+- **Package format:** `tumours/index.json` holds dims, spacing and measured stats; each case folder has `ct.bin.gz` (int16 HU, rounded to even values, air outside the body = -1000) and `mask.bin.gz` (uint8: 1 = tumour, 2 = organ). Same array order as the anatomy cases. Only a slab of about ±3-4 cm around the tumour is kept. Built with `tools/make_tumour_case.py`. The MSD tar files on `msd-for-monai.s3-us-west-2.amazonaws.com` are uncompressed, so single cases can be fetched with HTTP range requests.
+- **Not available yet:** head and neck, brain, breast, prostate, cervix, oesophagus. These need TCIA RT collections (with RTSTRUCT GTVs, licence to be checked per collection); TCIA was not reachable from the build environment.
+
 ## 5. Code map
-- `index.html`: loads the scripts in this order: structures.js, i18n.js, viewer.js, contour.js, rt.js, rt_physics.js, rt_anim2.js, app.js. A `window.onerror` handler shows errors on screen.
+- `index.html`: loads the scripts in this order: structures.js, i18n.js, viewer.js, contour.js, rt.js, rt_physics.js, rt_anim2.js, tumours.js, app.js. A `window.onerror` handler shows errors on screen.
 - `js/structures.js`: label id → {key, en, sys, hint, rgb}, plus systems and the paired and base lists.
 - `js/i18n.js`: UI strings (English), window presets and the HU table.
 - `js/viewer.js`: the `Volume` class (load, area index, best slice, geometry) and the `SliceViewer` canvas (scroll, W/L, pinch, label overlay, highlight, crosshair, draw hooks).

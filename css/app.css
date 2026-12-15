@@ -99,3 +99,8 @@ input[type=search] { width: 100%; background: #121417; border: 1px solid var(--l
 .animcap ol { margin: 0; padding-inline-start: 20px; }
 .animcap li { margin: 4px 0; line-height: 1.45; color: #c4cad1; transition: color .2s; }
 .animcap li.on { color: #ffd600; }
+/* tumour cases */
+.legend { font-weight: 600; font-size: 13px; margin-inline-end: 12px; }
+.tumreveal { display: flex; flex-direction: column; gap: 8px; }
+.card.lesson ul { margin: 6px 0; padding-inline-start: 20px; } .card.lesson li { margin: 4px 0; }
+.legrow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; } .legchk { display: inline-flex; align-items: center; gap: 6px; }

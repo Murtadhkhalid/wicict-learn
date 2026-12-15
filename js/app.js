@@ -1,6 +1,6 @@
 // wiciCT Learn - screens: home, CT basics, planes, atlas, quiz
 'use strict';
-const APP_VERSION = '0.6.0';
+const APP_VERSION = '0.7.0';
 const S = {
   caseId: localStorage.getItem('wcl.case') || null,
   cases: [], vol: null, screen: 'home', viewers: [],
@@ -67,7 +67,7 @@ function sliceSlider(v) {
 }
 function go(screen) {
   S.screen = screen;
-  ({ home, basics, planes, atlas, quiz, contour, rtbasics })[screen]();
+  ({ home, basics, planes, atlas, quiz, contour, rtbasics, tumours })[screen]();
 }
 
 // ---------------- home
@@ -78,7 +78,7 @@ function home() {
   shell('', h('div', { class: 'home' },
     h('h1', {}, h('b', {}, 'wiciCT'), ' Learn'), h('p', { class: 'sub' }, t('appSub')), h('p', { class: 'credit' }, 'Created and developed by ', h('b', {}, 'Murtadha Khalid')),
     h('div', { class: 'tiles' },
-      tile('basics', ICONS.basics), tile('planes', ICONS.planes), tile('atlas', ICONS.atlas), tile('quiz', ICONS.quiz), tile('rtbasics', ICONS.rtbasics), tile('contour', ICONS.contour)),
+      tile('basics', ICONS.basics), tile('planes', ICONS.planes), tile('atlas', ICONS.atlas), tile('quiz', ICONS.quiz), tile('rtbasics', ICONS.rtbasics), tile('contour', ICONS.contour), tile('tumours', ICONS.tumours)),
     h('section', { class: 'card prog' }, h('h3', {}, t('progress')),
       h('div', { class: 'stats' }, h('div', {}, h('b', {}, S.prog.q), ' ', t('answered')), h('div', {}, h('b', {}, acc + '%'), ' ', t('correct'))),
       weak.length ? h('div', {}, h('div', { class: 'muted' }, t('weak')), h('div', { class: 'chips' }, weak.map(([id]) => h('span', { class: 'chip static' }, STRUCTURES[id].en)))) : null),
@@ -344,6 +344,7 @@ function runQuiz(types, pool, total) {
 }
 
 const ICONS = {
+  tumours: '<svg viewBox="0 0 48 48" fill="none" stroke-width="2"><ellipse cx="24" cy="25" rx="18" ry="13" stroke="#9aa2ac"/><ellipse cx="16" cy="24" rx="6" ry="8" fill="#3b3f46" stroke="none"/><ellipse cx="32" cy="24" rx="6" ry="8" fill="#3b3f46" stroke="none"/><circle cx="33" cy="21" r="3" fill="#dfe3e8" stroke="none"/><circle cx="33" cy="21" r="5.5" stroke="#e5625c"/></svg>',
   rtbasics: '<svg viewBox="0 0 48 48" fill="none" stroke-width="2.2"><path d="M8 40V18l16-10 16 10v22z" stroke="#9aa2ac"/><path d="M24 14v12" stroke="#e3a33d"/><path d="M18 22l6 6 6-6" stroke="#e3a33d"/><ellipse cx="24" cy="34" rx="7" ry="4" stroke="#4b93d6"/><circle cx="24" cy="34" r="1.8" fill="#e5625c" stroke="none"/></svg>',
   contour: '<svg viewBox="0 0 48 48" fill="none" stroke-width="2.5"><path d="M14 30c-4-8 2-18 11-18s13 8 10 15-9 9-14 8" stroke="#ffd600" stroke-linecap="round"/><path d="M30 36l8 8" stroke="#e3a33d" stroke-linecap="round"/><circle cx="24" cy="24" r="5" fill="#4cbf86" stroke="none"/></svg>',
   basics: '<svg viewBox="0 0 48 48"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><rect x="6" y="18" width="36" height="12" rx="2" fill="url(#g)" stroke="#4b93d6"/><path d="M16 14v20M32 14v20" stroke="#e3a33d" stroke-width="2"/></svg>',

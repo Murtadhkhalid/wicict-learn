@@ -1,0 +1,139 @@
+[
+ {
+  "id": "lung-nodule",
+  "dims": [
+   256,
+   179,
+   40
+  ],
+  "spacing": [
+   1.637,
+   1.637,
+   2.5
+  ],
+  "tumour_cc": 4.9,
+  "extent_mm": {
+   "RL": 25,
+   "AP": 25,
+   "SI": 20
+  },
+  "mean_hu": -196,
+  "best_axial": 19,
+  "centroid": [
+   199,
+   85,
+   19
+  ],
+  "source_case": "MSD Task06_Lung lung_062"
+ },
+ {
+  "id": "lung-mass",
+  "dims": [
+   256,
+   222,
+   51
+  ],
+  "spacing": [
+   1.406,
+   1.406,
+   2.5
+  ],
+  "tumour_cc": 90.4,
+  "extent_mm": {
+   "RL": 53,
+   "AP": 70,
+   "SI": 68
+  },
+  "mean_hu": -1,
+  "best_axial": 28,
+  "centroid": [
+   190,
+   80,
+   25
+  ],
+  "source_case": "MSD Task06_Lung lung_064"
+ },
+ {
+  "id": "liver-lesion",
+  "dims": [
+   256,
+   189,
+   36
+  ],
+  "spacing": [
+   1.266,
+   1.266,
+   3.27
+  ],
+  "tumour_cc": 29.4,
+  "extent_mm": {
+   "RL": 48,
+   "AP": 47,
+   "SI": 39
+  },
+  "mean_hu": 47,
+  "best_axial": 18,
+  "centroid": [
+   111,
+   61,
+   18
+  ],
+  "source_case": "MSD Task03_Liver liver_22",
+  "organ": "Liver"
+ },
+ {
+  "id": "pancreas-tumour",
+  "dims": [
+   256,
+   182,
+   48
+  ],
+  "spacing": [
+   1.562,
+   1.562,
+   2.5
+  ],
+  "tumour_cc": 39.3,
+  "extent_mm": {
+   "RL": 50,
+   "AP": 41,
+   "SI": 50
+  },
+  "mean_hu": 14,
+  "best_axial": 24,
+  "centroid": [
+   115,
+   85,
+   24
+  ],
+  "source_case": "MSD Task07_Pancreas pancreas_070",
+  "organ": "Pancreas"
+ },
+ {
+  "id": "pelvic-bowel",
+  "dims": [
+   256,
+   166,
+   26
+  ],
+  "spacing": [
+   1.537,
+   1.537,
+   5.0
+  ],
+  "tumour_cc": 27.1,
+  "extent_mm": {
+   "RL": 46,
+   "AP": 46,
+   "SI": 55
+  },
+  "mean_hu": 61,
+  "best_axial": 15,
+  "centroid": [
+   132,
+   120,
+   14
+  ],
+  "source_case": "MSD Task10_Colon colon_155"
+ }
+]
