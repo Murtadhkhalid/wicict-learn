@@ -49,9 +49,9 @@ const TUM_TEXT = {
     site: 'Liver', title: 'Liver lesion', preset: 'Liver', alt: 'Soft tissue',
     clue: 'Use the narrow liver window. A lesion that is darker (hypodense) than the enhancing liver stands out; on a wide window it can almost vanish.',
     findings: [
-      'A rounded <b>hypodense</b> (darker than liver) lesion in the anterior part of the liver, close to the midline.',
-      'The rest of the liver enhances evenly, which makes the lesion easy to see on a narrow window.',
-      'The data set does not state whether it is a primary liver cancer or a metastasis; CT appearance alone cannot always tell, and the clinical history matters.',
+      'A large, rounded <b>hypodense</b> (darker than liver) lesion in the anterior liver, to the right of the midline (screen left).',
+      'Its mean density is about 50 HU, against roughly 100 HU or more for the enhancing liver around it. Look at the coronal view too: the lesion reaches the lower edge of the liver.',
+            'The data set does not state whether it is a primary liver cancer or a metastasis; CT appearance alone cannot always tell, and the clinical history matters.',
     ],
     rt: [
       'Liver tumours are one of the main extracranial SBRT sites (Khan, Ch. 22.1, p. 467). The healthy liver volume that must be spared is a key planning limit.',
@@ -82,21 +82,93 @@ const TUM_TEXT = {
     ],
   },
   'pelvic-bowel': {
-    site: 'Pelvis', title: 'Pelvic bowel tumour (rectosigmoid region)', preset: 'Soft tissue', alt: 'Bone',
-    clue: 'Start at the sacrum and look in front of it. Follow the bowel loop: a normal wall is thin; a tumour makes a thick, irregular segment that narrows the lumen.',
+    site: 'Pelvis', title: 'Sigmoid colon tumour', preset: 'Soft tissue', alt: 'Bone',
+    clue: 'Start between the iliac wings and follow the bowel loops one by one. A normal colon wall is thin; a tumour makes a thick, irregular segment with a narrow lumen.',
     findings: [
-      'A segment of <b>thick, irregular bowel wall</b> deep in the pelvis, in front of the sacrum, in the rectosigmoid region.',
-      'The tumour narrows the bowel lumen. The surrounding fat is clearer on the soft-tissue window.',
-      'The data set labels it as a colon cancer primary. It is included because the pelvis is a very common radiotherapy site.',
+      'An irregular, <b>thick-walled segment of sigmoid colon</b> in the mid pelvis, in front of the sacrum, at the level of the iliac wings.',
+      'The wall is thick over several centimetres and the lumen is narrowed. Compare it with the thin wall of the normal bowel loops around it.',
+      'Scroll and use the coronal view: the tumour follows the curve of the bowel loop, so it looks different on every slice.',
     ],
     rt: [
-      'Colon cancer is rarely treated with radiotherapy, but <b>rectal cancer</b> often is (pre-operative short-course or long-course chemoradiotherapy). Rectal tumours are staged with MRI, and CT is used for planning.',
-      'Organs at risk in the pelvis include the bladder, small bowel, femoral heads and, for low tumours, the anal canal.',
+      'Colon cancer is rarely treated with radiotherapy, because the bowel moves and surgery is the main treatment. <b>Rectal cancer</b>, lower in the pelvis, is very often treated with pre-operative radiotherapy or chemoradiotherapy. Rectal tumours are staged with MRI, and CT is used for planning.',
+      'This case trains the key skill for pelvic radiotherapy: telling a tumour from normal bowel on CT. Bowel, bladder and femoral heads are the organs at risk in the pelvis.',
       'Bowel and bladder filling change from day to day, so a bladder-filling protocol and image guidance are used to keep the target in the field.',
     ],
     quiz: [
       ['What does a bowel tumour usually look like on CT?', ['A segment of thick, irregular wall that narrows the lumen', 'A thin wall with air inside', 'A bright calcified ring', 'Fluid outside the bowel only'], 0],
-      ['Which bowel cancer is commonly treated with radiotherapy?', ['Rectal cancer', 'Caecal cancer', 'Transverse colon cancer', 'None, bowel is never irradiated'], 0],
+      ['Which bowel cancer is commonly treated with radiotherapy?', ['Rectal cancer', 'Sigmoid colon cancer', 'Transverse colon cancer', 'None, bowel is never irradiated'], 0],
+    ],
+  },
+  'lung-rll-mass': {
+    site: 'Lung', title: 'Round mass in the right lung', preset: 'Lung', alt: 'Soft tissue',
+    clue: 'Lung window first. Scroll from the top of the slab down and compare right with left: one lung has a round soft-tissue ball in it.',
+    findings: [
+      'A round, well-defined soft-tissue mass in the <b>posterior right lung</b> (screen left), at the level of the main bronchi.',
+      'Its edge is smooth and lobulated, and it reaches the pleura at the back. Its density is soft tissue (about 0 HU).',
+      'On the coronal view it is a ball in the mid zone of the right lung.',
+    ],
+    rt: [
+      'At about 4.5 to 5 cm, this tumour is at the upper size limit for SBRT, which is used for well-circumscribed tumours of about 5 cm or less (Khan, Ch. 22.1, p. 467). Larger or node-positive tumours get conventional fractionation, often with chemotherapy.',
+      'A mass that touches the pleura or chest wall raises the question of chest wall dose; ribs and chest wall are organs at risk in SBRT for peripheral tumours.',
+      'Posterior and lower lung tumours often move several millimetres with breathing; motion is measured with 4D CT and the ITV is drawn on the MIP (Khan, Ch. 22.2 B, pp. 469\u2013470).',
+    ],
+    quiz: [
+      ['About how large can a lung tumour be for SBRT?', ['About 5 cm or less', 'Up to 15 cm', 'Any size, if the patient agrees', 'Only below 5 mm'], 0],
+      ['On which 4D CT data set is the ITV usually drawn?', ['The maximum intensity projection (MIP)', 'The minimum intensity projection', 'The bone-window reconstruction', 'A single breath-hold phase only'], 0],
+    ],
+  },
+  'lung-hilar': {
+    site: 'Lung', title: 'Central tumour near the right hilum', preset: 'Lung', alt: 'Soft tissue',
+    clue: 'This tumour is not a neat ball. Follow the right bronchi and vessels out from the hilum and look for the irregular mass behind them, next to the spine.',
+    findings: [
+      'An <b>irregular, spiculated mass</b> in the medial right lower lung, next to the right hilum and the spine.',
+      'Its edge sends strands into the lung. The outline includes some aerated lung between the strands, which is why its mean density is low (about \u2212340 HU).',
+      'Use the soft-tissue window to separate the tumour from the hilar vessels and the oesophagus; this is the hardest part of drawing a central GTV.',
+    ],
+    rt: [
+      'A tumour close to the main bronchi, oesophagus or heart is called <b>central</b>. In central tumours very high doses per fraction can injure these structures, so the fractionation is often more cautious than for peripheral tumours.',
+      'The GTV includes the visible tumour only; lung collapse or inflammation next to it should not be drawn as tumour. Contrast CT and PET help to separate them.',
+      'Organs at risk here are the bronchi, oesophagus, spinal cord, heart and the rest of the lung. The PRV concept adds a margin around an organ at risk (Khan, Ch. 11.8 A.5, p. 190).',
+    ],
+    quiz: [
+      ['Why is this tumour harder to outline than the round nodule?', ['Its edge is irregular and it touches the hilar vessels and airway', 'It is smaller than 5 mm', 'It is only visible on the bone window', 'It moves only on MRI'], 0],
+      ['The PRV is\u2026', ['An organ at risk plus a margin for its motion and set-up error', 'The tumour plus all lymph nodes', 'The volume that receives 50% of the dose', 'The same as the GTV'], 0],
+    ],
+  },
+  'lung-apex': {
+    site: 'Lung', title: 'Tumour at the lung apex', preset: 'Lung', alt: 'Soft tissue',
+    clue: 'Go to the top of the chest, above the aortic arch. Compare the two lung apices: one of them has a mass sitting on the back of the apex, next to the spine.',
+    findings: [
+      'An irregular mass in the <b>posterior apex of the right lung</b> (screen left), next to the vertebral body and the back of the upper ribs.',
+      'On the coronal view it reaches high into the apex. Part of the outline is spiculated lung, so the mean density is low (about \u2212370 HU).',
+      'Switch to the soft-tissue and bone windows and check the ribs and vertebra next to it. Tumours in this region that grow into the chest wall are called superior sulcus (Pancoast) tumours; this data set does not give the stage.',
+    ],
+    rt: [
+      'Apical tumours lie close to the <b>brachial plexus</b> and the <b>spinal cord</b>. Both are serial organs at risk with strict dose limits, so they are outlined carefully on the planning CT.',
+      'Apical tumours move little with breathing compared with lower-lobe tumours (Khan, Ch. 22.2 B, p. 470: motion is most significant in the lower lobes).',
+      'Superior sulcus tumours are often treated with chemoradiotherapy before surgery; the planning CT must cover the whole apex and the neck base.',
+    ],
+    quiz: [
+      ['Which organs at risk are next to a lung apex tumour?', ['Brachial plexus and spinal cord', 'Bladder and rectum', 'Lens and cochlea', 'Kidneys and liver'], 0],
+      ['Where is breathing motion of lung tumours usually largest?', ['In the lower lobes', 'At the apex', 'It is the same everywhere', 'Lung tumours never move'], 0],
+    ],
+  },
+  'liver-right': {
+    site: 'Liver', title: 'Lesion in the right liver lobe', preset: 'Liver', alt: 'Soft tissue',
+    clue: 'Use the liver window and look at the lower right lobe, near the right kidney. A darker, rounded area inside the bright liver is the lesion.',
+    findings: [
+      'A rounded <b>hypodense</b> lesion in the <b>lower right lobe of the liver</b>, just in front of the right kidney.',
+      'The liver around it enhances brightly, so the lesion is very clear on this scan. Its mean density is about 64 HU.',
+      'This data set is from patients with primary or metastatic liver tumours and does not state the type of this one.',
+    ],
+    rt: [
+      'The right kidney, duodenum and bowel lie close to the lower right liver and can limit the dose. The volume of healthy liver that stays below a dose threshold is one of the main limits in liver SBRT.',
+      'The liver moves with breathing, mostly up and down (S-I). Compare how far the lesion extends on the coronal view, and remember that motion adds to this (Khan, Ch. 22.2 B, pp. 468\u2013470).',
+      'Image guidance for liver tumours often uses implanted markers or the liver outline, because the tumour itself may not be visible on cone-beam CT.',
+    ],
+    quiz: [
+      ['In which direction does the liver move most with breathing?', ['Superior-inferior (up and down)', 'Left-right', 'It does not move', 'Anterior only'], 0],
+      ['Why are markers often used to guide liver SBRT?', ['The tumour may not be visible on cone-beam CT', 'Markers reduce the dose to the kidney', 'Markers replace the planning CT', 'They are needed for MRI only'], 0],
     ],
   },
 };
@@ -242,6 +314,30 @@ function tumOutline(v, layers) {
   ctx.drawImage(c, L.dx, L.dy, L.dw, L.dh);
 }
 
+// Tumour case files are cached on first open (and by "Save all"), in their own cache that survives app updates.
+// Keep TUM_CACHE_NAME equal to TCACHE in sw.js; change both when any file in tumours/ changes.
+const TUM_CACHE_NAME = 'wcl-tumours-2';
+const tumFiles = (c) => [`tumours/${c.id}/ct.bin.gz`, `tumours/${c.id}/mask.bin.gz`];
+async function tumIsSaved(c) {
+  if (window.EMBED || !('caches' in window)) return true;
+  try { const ch = await caches.open(TUM_CACHE_NAME); for (const f of tumFiles(c)) if (!(await ch.match(f))) return false; return true; } catch (e) { return false; }
+}
+async function tumSaveAll(idx, btn) {
+  btn.disabled = true;
+  let done = 0;
+  try {
+    const ch = await caches.open(TUM_CACHE_NAME);
+    for (const c of idx) {
+      for (const f of tumFiles(c)) if (!(await ch.match(f))) { const r = await fetch(f); if (!r.ok) throw new Error(`${f}: HTTP ${r.status}`); await ch.put(f, r); }
+      done++; btn.textContent = `Saving\u2026 ${done} / ${idx.length}`;
+    }
+    btn.textContent = 'All cases saved for offline use';
+  } catch (e) {
+    btn.disabled = false; btn.textContent = `Saving stopped (${e.message}). Tap to try again.`;
+  }
+  document.querySelectorAll('[data-tumsaved]').forEach(async (el) => { el.textContent = (await tumIsSaved(idx.find((c) => c.id === el.dataset.tumsaved))) ? 'offline \u2713' : ''; });
+}
+
 // ---------------- screens
 function tumProgress() { return JSON.parse(localStorage.getItem('wcl.tum') || '{}'); }
 function tumSave(id, patch) { const p = tumProgress(); p[id] = { ...(p[id] || {}), ...patch }; localStorage.setItem('wcl.tum', JSON.stringify(p)); }
@@ -264,12 +360,16 @@ async function tumours() {
         return h('button', { class: 'srow', onclick: () => tumCase(c) },
           h('span', { class: 'lnum' + (p.done ? ' done' : '') }, p.done ? '✓' : String(i + 1)),
           h('span', { class: 'sname' }, h('span', { class: 'en' }, tx.title), h('span', { class: 'muted small' }, `  ${tx.site} · ${c.extent_mm ? Math.max(c.extent_mm.RL, c.extent_mm.AP, c.extent_mm.SI) + ' mm' : ''}`)),
-          p.of ? h('span', { class: 'muted small', style: 'margin-inline-start:auto' }, `${p.score}/${p.of}`) : '');
-      }))),
+          h('span', { class: 'muted small', style: 'margin-inline-start:auto' }, p.of ? `${p.score}/${p.of}  ` : '', h('span', { 'data-tumsaved': c.id, class: 'ok' }, '')));
+      })),
+      window.EMBED ? '' : h('div', { class: 'choices' }, h('button', { class: 'btn', onclick: (e) => tumSaveAll(idx, e.currentTarget) },
+        `Save all cases for offline use (${Math.round(idx.reduce((a, c) => a + (c.bytes || 0), 0) / 1e6)} MB)`)),
+      window.EMBED ? '' : h('p', { class: 'muted small' }, 'Each case downloads the first time you open it and then works offline. Use the button to save all of them at once on Wi-Fi.')),
     h('section', { class: 'card' }, h('h3', {}, 'Sources'), h('ul', { class: 'src' },
       h('li', {}, 'CT and tumour labels: ', h('a', { href: 'http://medicaldecathlon.com', target: '_blank', rel: 'noopener' }, 'Medical Segmentation Decathlon'), ' (CC BY-SA 4.0). Antonelli M et al. Nat Commun 2022;13:4128.'),
       h('li', {}, KHAN + '. Chapter and page are given in each case.'))),
     h('p', { class: 'disc' }, 'For education only. These are research labels on diagnostic scans, not treatment-planning contours. Follow your department protocols for clinical decisions.')));
+  document.querySelectorAll('[data-tumsaved]').forEach(async (el) => { if (await tumIsSaved(idx.find((c) => c.id === el.dataset.tumsaved))) el.textContent = 'offline \u2713'; });
 }
 
 function tumQuiz(box, quiz, onDone) {
@@ -307,7 +407,13 @@ function tumIntro() {
 async function tumCase(c) {
   $('#app').innerHTML = `<div class="loading">${t('loading')}</div>`;
   let vol;
-  try { vol = await tumLoad(c); } catch (e) { shell(t('m_tumours'), h('div', { class: 'card' }, 'Could not load this case: ' + e.message)); return; }
+  try { vol = await tumLoad(c); } catch (e) {
+    shell(t('m_tumours'), h('div', { class: 'card' }, h('p', {}, navigator.onLine === false ? 'This case is not saved on this iPad yet. Connect to the internet once and open it again; after that it works offline.' : 'Could not load this case: ' + e.message),
+      h('button', { class: 'btn', onclick: () => go('tumours') }, 'All cases')));
+    return;
+  }
+  // make sure the files are in the offline cache even if the service worker was not active yet (first visit)
+  if (!window.EMBED && 'caches' in window) caches.open(TUM_CACHE_NAME).then(async (ch) => { for (const f of tumFiles(c)) if (!(await ch.match(f))) { const r = await fetch(f); if (r.ok) await ch.put(f, r); } }).catch(() => {});
   const tx = TUM_TEXT[c.id], idx = TUM_INDEX, ci = idx.findIndex((x) => x.id === c.id);
   const vh = h('div', { class: 'vhost' });
   const fb = h('div', { class: 'fb' });
