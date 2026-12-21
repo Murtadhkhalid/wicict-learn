@@ -167,6 +167,7 @@ function rtLesson(lv, i) {
     animBox,
     h('section', { class: 'card lessonbody' }, ls.body.map((b) => h('p', { html: b }))),
     ls.key === 'volumes' ? h('button', { class: 'btn', onclick: () => go('contour') }, 'Open contouring practice') : '',
+    ls.links ? h('div', { class: 'choices' }, ls.links.map(([l, f]) => h('button', { class: 'btn', onclick: f }, l))) : '',
     h('section', { class: 'card' }, h('h3', {}, 'Check yourself'), quizBox),
     h('div', { class: 'choices' },
       i > 0 ? h('button', { class: 'btn', onclick: () => rtLesson(lv, i - 1) }, '← Previous') : '',

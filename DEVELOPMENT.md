@@ -50,6 +50,8 @@ Created and developed by Murtadha Khalid.
 
    - **Sources listed in the app:** IAEA Radiation Oncology Physics handbook, ICRU Report 83, AAPM TG-263.
    - **Not yet reviewed** by a radiation oncologist or medical physicist. That review is needed before formal teaching use.
+   - **Level 3, Contouring: colon and rectal cancer** (`js/rt_colorectal.js`, added in v0.9.0): 6 lessons with animations, synced steps and MCQs: colon vs rectum and where RT fits; CT simulation and MRI fusion; rectal GTV and standard CTV (mesorectum, presacral, lateral nodes); CTV limits and extra subsites (external iliac, inguinal, ischiorectal fossa, sphincter); PTV, OARs (bowel bag, bladder, femoral heads) and dose; contouring for colon cancer (tumour bed, clips, ITV). Lessons can carry `links: [[label, fn]]` buttons (used to open the sigmoid colon tumour case and contouring practice). Khan is cited for the ICRU volumes, simulation, fusion, beam energy and 3D-CRT; Khan has no contouring anatomy, so the delineation content follows Valentini 2016, the RTOG anorectal atlas (Myerson 2009), the RTOG pelvic normal-tissue atlas (Gay 2012) and QUANTEC small bowel (Kavanagh 2010), listed in the Sources card.
+   - Contouring practice also offers **Colon (large bowel)** and **Small bowel** (TotalSegmentator labels 20 and 18) since v0.9.0.
 
 ## 4. Teaching cases (in `cases/`)
 | id | Content | Size |

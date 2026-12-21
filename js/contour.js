@@ -16,6 +16,8 @@ const OARS = [
   { key: 'spleen', en: 'Spleen', ids: [1], win: 'soft' },
   { key: 'stomach', en: 'Stomach', ids: [6], win: 'soft' },
   { key: 'bladder', en: 'Urinary bladder', ids: [21], win: 'soft' },
+  { key: 'colon', en: 'Colon (large bowel)', ids: [20], win: 'soft' },
+  { key: 'small_bowel', en: 'Small bowel', ids: [18], win: 'soft' },
   { key: 'thyroid', en: 'Thyroid gland', ids: [17], win: 'soft' },
   { key: 'brain', en: 'Brain', ids: [90], win: 'soft' },
 ];
