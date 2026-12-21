@@ -1,8 +1,8 @@
 // wiciCT Learn offline cache. Bump VERSION when files change so iPads fetch the update.
-const VERSION = 'wcl-0.8.0';
+const VERSION = 'wcl-0.9.0';
 // Tumour case files live in their own cache, filled on first open. Change TCACHE (and TUM_CACHE_NAME in js/tumours.js) when tumours/ data changes.
 const TCACHE = 'wcl-tumours-2';
-const SHELL = ['./', 'index.html', 'css/app.css', 'js/structures.js', 'js/i18n.js', 'js/viewer.js', 'js/contour.js', 'js/rt.js', 'js/rt_physics.js', 'js/rt_anim2.js', 'js/tumours.js', 'js/app.js', 'manifest.webmanifest',
+const SHELL = ['./', 'index.html', 'css/app.css', 'js/structures.js', 'js/i18n.js', 'js/viewer.js', 'js/contour.js', 'js/rt.js', 'js/rt_physics.js', 'js/rt_anim2.js', 'js/rt_colorectal.js', 'js/tumours.js', 'js/app.js', 'manifest.webmanifest',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'cases/index.json', 'tumours/index.json'];
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
