@@ -1,4 +1,4 @@
-# wiciCT Learn: project handover (status at v0.6.0, 15 Dec 2026)
+# wiciCT Learn: project handover (status at v0.10.0, 26 Dec 2026)
 
 Created and developed by Murtadha Khalid.
 
@@ -51,6 +51,7 @@ Created and developed by Murtadha Khalid.
    - **Sources listed in the app:** IAEA Radiation Oncology Physics handbook, ICRU Report 83, AAPM TG-263.
    - **Not yet reviewed** by a radiation oncologist or medical physicist. That review is needed before formal teaching use.
    - **Level 3, Contouring: colon and rectal cancer** (`js/rt_colorectal.js`, added in v0.9.0): 6 lessons with animations, synced steps and MCQs: colon vs rectum and where RT fits; CT simulation and MRI fusion; rectal GTV and standard CTV (mesorectum, presacral, lateral nodes); CTV limits and extra subsites (external iliac, inguinal, ischiorectal fossa, sphincter); PTV, OARs (bowel bag, bladder, femoral heads) and dose; contouring for colon cancer (tumour bed, clips, ITV). Lessons can carry `links: [[label, fn]]` buttons (used to open the sigmoid colon tumour case and contouring practice). Khan is cited for the ICRU volumes, simulation, fusion, beam energy and 3D-CRT; Khan has no contouring anatomy, so the delineation content follows Valentini 2016, the RTOG anorectal atlas (Myerson 2009), the RTOG pelvic normal-tissue atlas (Gay 2012) and QUANTEC small bowel (Kavanagh 2010), listed in the Sources card.
+   - **Level 4, The linear accelerator** (`js/rt_linac.js`, added in v0.10.0): 7 lessons with animations, synced steps and MCQs: the whole machine; modulator, magnetron/klystron and waveguide; accelerating structure and bending magnet; treatment head in photon and electron mode; jaws and MLC; isocentre, EPID and kV cone-beam CT; daily QA and safety. Follows Khan Ch 4 (p 42-47, 56), Ch 11 (p 175), Ch 12 (p 208-210), Ch 13 (p 237-239) and Ch 17 (p 396-398, AAPM TG-142 tolerances). Drawings are schematic and vendor-neutral.
    - Contouring practice also offers **Colon (large bowel)** and **Small bowel** (TotalSegmentator labels 20 and 18) since v0.9.0.
 
 ## 4. Teaching cases (in `cases/`)
@@ -85,7 +86,7 @@ Created and developed by Murtadha Khalid.
 - **Not available yet:** head and neck, brain, breast, prostate, cervix, oesophagus. These need TCIA RT collections (with RTSTRUCT GTVs, licence to be checked per collection); TCIA was not reachable from the build environment.
 
 ## 5. Code map
-- `index.html`: loads the scripts in this order: structures.js, i18n.js, viewer.js, contour.js, rt.js, rt_physics.js, rt_anim2.js, tumours.js, app.js. A `window.onerror` handler shows errors on screen.
+- `index.html`: loads the scripts in this order: structures.js, i18n.js, viewer.js, contour.js, rt.js, rt_physics.js, rt_anim2.js, rt_colorectal.js, rt_linac.js, tumours.js, app.js. A `window.onerror` handler shows errors on screen.
 - `js/structures.js`: label id → {key, en, sys, hint, rgb}, plus systems and the paired and base lists.
 - `js/i18n.js`: UI strings (English), window presets and the HU table.
 - `js/viewer.js`: the `Volume` class (load, area index, best slice, geometry) and the `SliceViewer` canvas (scroll, W/L, pinch, label overlay, highlight, crosshair, draw hooks).
